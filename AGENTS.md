@@ -1,5 +1,19 @@
 # Para quem mantém este repositório
 
+## Skill de código frontend
+
+A skill distribuída fica em `skills/frontend-code/`. Mantenha perfil, contrato e guias técnicos ligados a partir de `SKILL.md`. Ao alterar uma regra, rode o caso afetado com a versão anterior e com a proposta. Mantenha a saída bruta de cada rodada fora do repositório e registre os resultados reproduzíveis no relatório.
+
+Execute os testes do adaptador a partir da raiz do repositório.
+
+```bash
+python -B -m unittest discover -s skills/frontend-code/evals -p 'test_codex_workflow.py'
+```
+
+Siga as instruções dos [pilotos](skills/frontend-code/evals/pilots/README.md) para verificar React/Vite e Next App Router. Use os scripts da [skill-author](https://github.com/mandasTeam/skill-author/tree/main/skills/skill-author/scripts) para auditoria e pontuação.
+
+## Skill de Design frontend
+
 A skill em `skills/frontend-autoral/` é o produto; o resto serve para provar que ela funciona.
 Ao mudar uma regra, rode os casos de `evals/` com e sem a skill e compare as screenshots.
 Rodadas de avaliação vão para fora do repo.

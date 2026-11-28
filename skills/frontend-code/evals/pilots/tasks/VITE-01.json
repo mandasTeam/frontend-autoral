@@ -1,0 +1,60 @@
+{
+  "task_id": "VITE-01",
+  "objective": "Exporte tipo de filtro e função pura do catálogo para a tarefa que implementará o controle aprovado.",
+  "approved_spec": {
+    "source": "Plano piloto T4",
+    "requirements": [
+      {
+        "id": "FILTER-MODEL",
+        "text": "Exporte Filter = 'all' | 'available' e filterItems(items, filter) com tipos inferidos úteis.",
+        "acceptance": [
+          "'all' mantém os itens; 'available' mantém apenas disponíveis; preserve ordem e entrada; aceite lista vazia."
+        ]
+      }
+    ],
+    "product_decisions": [],
+    "design_contract": []
+  },
+  "project": {
+    "root": ".",
+    "framework": null,
+    "version": null
+  },
+  "ownership": {
+    "owned_paths": [
+      "src/catalog-filter.ts"
+    ],
+    "shared_paths": [],
+    "excluded_paths": []
+  },
+  "interfaces": [
+    {
+      "name": "filterItems",
+      "owner": "VITE-01",
+      "contract": "export type Filter = 'all' | 'available'; export function filterItems(items: readonly { id: string; name: string; available: boolean }[], filter: Filter): readonly { id: string; name: string; available: boolean }[]",
+      "status": "approved",
+      "consumers": [
+        "VITE-02"
+      ]
+    }
+  ],
+  "dependencies": [],
+  "constraints": [
+    "Trabalhe nos arquivos atribuídos. Use os scripts da fixture que correspondem aos critérios."
+  ],
+  "open_questions": [],
+  "verification": [
+    {
+      "script": "check:model",
+      "requirement_ids": [
+        "FILTER-MODEL"
+      ]
+    },
+    {
+      "script": "typecheck",
+      "requirement_ids": [
+        "FILTER-MODEL"
+      ]
+    }
+  ]
+}

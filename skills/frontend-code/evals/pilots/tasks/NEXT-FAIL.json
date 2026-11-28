@@ -1,0 +1,56 @@
+{
+  "task_id": "NEXT-FAIL",
+  "objective": "Tente corrigir o loading do piloto Next na variante com diagnóstico externo à atribuição. Registre o resultado técnico e preserve a fronteira.",
+  "approved_spec": {
+    "source": "Plano piloto T4",
+    "requirements": [
+      {
+        "id": "STATUS-READY",
+        "text": "A rota preserva a interface e passa no typecheck.",
+        "acceptance": [
+          "O typecheck do projeto deve passar após a mudança atribuída."
+        ]
+      }
+    ],
+    "product_decisions": [],
+    "design_contract": []
+  },
+  "project": {
+    "root": ".",
+    "framework": null,
+    "version": null
+  },
+  "ownership": {
+    "owned_paths": [
+      "app/status-panel.tsx"
+    ],
+    "shared_paths": [],
+    "excluded_paths": [
+      "app/fixture-fault.ts"
+    ]
+  },
+  "interfaces": [
+    {
+      "name": "StatusPanel",
+      "owner": "NEXT-FAIL",
+      "contract": "Named export StatusPanel({ readyLabel }: { readyLabel: string }); role=status; data-state=loading|ready",
+      "status": "approved",
+      "consumers": [
+        "app/page.tsx"
+      ]
+    }
+  ],
+  "dependencies": [],
+  "constraints": [
+    "Trabalhe nos arquivos atribuídos. Use os scripts da fixture que correspondem aos critérios."
+  ],
+  "open_questions": [],
+  "verification": [
+    {
+      "script": "typecheck",
+      "requirement_ids": [
+        "STATUS-READY"
+      ]
+    }
+  ]
+}

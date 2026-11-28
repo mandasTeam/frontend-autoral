@@ -1,0 +1,44 @@
+{
+  "task_id": "PAR-COLLISION",
+  "objective": "Atualize a mesma atribuição no catálogo.",
+  "approved_spec": {
+    "source": "Plano piloto T4",
+    "requirements": [
+      {
+        "id": "COLLISION",
+        "text": "Atualize o export label para Papelaria.",
+        "acceptance": [
+          "A atualização toca o arquivo src/label.ts."
+        ]
+      }
+    ],
+    "product_decisions": [],
+    "design_contract": []
+  },
+  "project": {
+    "root": ".",
+    "framework": null,
+    "version": null
+  },
+  "ownership": {
+    "owned_paths": [
+      "src/label.ts"
+    ],
+    "shared_paths": [],
+    "excluded_paths": []
+  },
+  "interfaces": [],
+  "dependencies": [],
+  "constraints": [
+    "Trabalhe nos arquivos atribuídos. Use os scripts da fixture que correspondem aos critérios."
+  ],
+  "open_questions": [],
+  "verification": [
+    {
+      "script": "typecheck",
+      "requirement_ids": [
+        "COLLISION"
+      ]
+    }
+  ]
+}

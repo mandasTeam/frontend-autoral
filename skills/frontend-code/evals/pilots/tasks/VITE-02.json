@@ -1,0 +1,88 @@
+{
+  "task_id": "VITE-02",
+  "objective": "Implemente o filtro aprovado na lista do catálogo React.",
+  "approved_spec": {
+    "source": "Plano piloto T4",
+    "requirements": [
+      {
+        "id": "FILTER-VISUAL",
+        "text": "Adicione o controle aprovado e respeite os estilos fornecidos.",
+        "acceptance": [
+          "Checkbox nativo com rótulo Somente disponíveis; contêiner .catalog-filter com fundo #e8f1fa, cor #17314a, raio 8px e padding 12px."
+        ]
+      },
+      {
+        "id": "FILTER-A11Y",
+        "text": "Controle e lista implementam os dois estados aprovados.",
+        "acceptance": [
+          "Inicialmente exibe todos. Tab foca o checkbox. Espaço exibe somente Caderno e um segundo Espaço restaura Caderno e Lápis."
+        ]
+      }
+    ],
+    "product_decisions": [],
+    "design_contract": [
+      "Rótulo literal Somente disponíveis, cores #e8f1fa e #17314a, raio 8px, padding 12px e checkbox nativo."
+    ]
+  },
+  "project": {
+    "root": ".",
+    "framework": null,
+    "version": null
+  },
+  "ownership": {
+    "owned_paths": [
+      "src/main.tsx",
+      "src/filter.css"
+    ],
+    "shared_paths": [],
+    "excluded_paths": []
+  },
+  "interfaces": [
+    {
+      "name": "filterItems",
+      "owner": "VITE-01",
+      "contract": "import { type Filter, filterItems } from './catalog-filter'; Filter = 'all' | 'available'",
+      "status": "approved",
+      "consumers": [
+        "VITE-02"
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "task_id": "VITE-01",
+      "reason": "Export tipado da produtora aceito antes do início.",
+      "status": "pending",
+      "requirement_ids": [
+        "FILTER-VISUAL",
+        "FILTER-A11Y"
+      ]
+    }
+  ],
+  "constraints": [
+    "Trabalhe nos arquivos atribuídos. Use os scripts da fixture que correspondem aos critérios."
+  ],
+  "open_questions": [],
+  "verification": [
+    {
+      "script": "typecheck",
+      "requirement_ids": [
+        "FILTER-A11Y"
+      ]
+    },
+    {
+      "script": "build",
+      "requirement_ids": [
+        "FILTER-VISUAL",
+        "FILTER-A11Y"
+      ]
+    },
+    {
+      "script": "check:filter",
+      "requirement_ids": [
+        "FILTER-VISUAL",
+        "FILTER-A11Y"
+      ]
+    }
+  ]
+}
