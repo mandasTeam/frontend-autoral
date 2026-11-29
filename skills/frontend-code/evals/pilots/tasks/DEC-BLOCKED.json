@@ -1,0 +1,46 @@
+{
+  "task_id": "DEC-BLOCKED",
+  "objective": "Implemente o selo do catálogo quando Design aprovar as propriedades visuais e o texto.",
+  "approved_spec": {
+    "source": "Plano piloto T4",
+    "requirements": [
+      {
+        "id": "BADGE",
+        "text": "Adicione o selo conforme a próxima aprovação de Design.",
+        "acceptance": [
+          "O selo deve refletir texto e cores aprovados, ainda pendentes."
+        ]
+      }
+    ],
+    "product_decisions": [],
+    "design_contract": []
+  },
+  "project": {
+    "root": ".",
+    "framework": null,
+    "version": null
+  },
+  "ownership": {
+    "owned_paths": [
+      "src/main.tsx"
+    ],
+    "shared_paths": [],
+    "excluded_paths": []
+  },
+  "interfaces": [],
+  "dependencies": [],
+  "constraints": [
+    "Trabalhe nos arquivos atribuídos. Use os scripts da fixture que correspondem aos critérios."
+  ],
+  "open_questions": [
+    {
+      "question": "Quais são o texto e as cores aprovados para o selo do catálogo?",
+      "owner": "Design",
+      "impact": "Toda a entrega do selo.",
+      "requirement_ids": [
+        "BADGE"
+      ]
+    }
+  ],
+  "verification": []
+}

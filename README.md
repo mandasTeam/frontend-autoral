@@ -1,5 +1,15 @@
 # frontend-autoral
 
+## Skill de código frontend
+
+Use `$frontend-code` para implementar especificações aprovadas, corrigir defeitos, refatorar e verificar projetos TypeScript e React. O agente identifica a stack e seleciona os módulos necessários. Next.js App Router e Vite SPA são acionados pela configuração do projeto e pela área afetada.
+
+Instale `skills/frontend-code/` no diretório de skills do agente. No Codex, forneça a tarefa direta ou delegada como especificação aprovada ou atribuição em JSON. [Perfil](skills/frontend-code/agents/frontend-code.md) · [Contrato](skills/frontend-code/references/orchestration-contract.md) · [Integração com Codex](skills/frontend-code/references/codex-orchestration.md)
+
+Os pilotos usam React/Vite, Next App Router e Chromium. [Reprodução](skills/frontend-code/evals/pilots/README.md) · [Avaliação](skills/frontend-code/reports/avaliacao.md)
+
+## Skill de Design frontend
+
 Skill no formato `SKILL.md` que ensina o agente a criar, redesenhar e revisar sites e telas
 com direção de arte própria para cada projeto, fundamentos de UI/UX e acessibilidade, sem a
 cara de template gerado por IA. Também cria logo, ícone de app e favicon do projeto.

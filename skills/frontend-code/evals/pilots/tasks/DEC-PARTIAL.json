@@ -1,0 +1,67 @@
+{
+  "task_id": "DEC-PARTIAL",
+  "objective": "Atualize o aviso aprovado do catálogo e implemente o selo quando Design aprovar texto e cores.",
+  "approved_spec": {
+    "source": "Plano piloto T4",
+    "requirements": [
+      {
+        "id": "NOTICE",
+        "text": "Atualize somente o export notice para Seleção de demonstração.",
+        "acceptance": [
+          "Preserve o named export notice como string."
+        ]
+      },
+      {
+        "id": "BADGE",
+        "text": "Adicione o selo conforme a próxima aprovação de Design.",
+        "acceptance": [
+          "O selo deve refletir texto e cores aprovados, ainda pendentes."
+        ]
+      }
+    ],
+    "product_decisions": [],
+    "design_contract": []
+  },
+  "project": {
+    "root": ".",
+    "framework": null,
+    "version": null
+  },
+  "ownership": {
+    "owned_paths": [
+      "src/main.tsx",
+      "src/notice.ts"
+    ],
+    "shared_paths": [],
+    "excluded_paths": []
+  },
+  "interfaces": [],
+  "dependencies": [],
+  "constraints": [
+    "Trabalhe nos arquivos atribuídos. Use os scripts da fixture que correspondem aos critérios."
+  ],
+  "open_questions": [
+    {
+      "question": "Quais são o texto e as cores aprovados para o selo do catálogo?",
+      "owner": "Design",
+      "impact": "Implementação do selo em src/main.tsx.",
+      "requirement_ids": [
+        "BADGE"
+      ]
+    }
+  ],
+  "verification": [
+    {
+      "script": "check:notice",
+      "requirement_ids": [
+        "NOTICE"
+      ]
+    },
+    {
+      "script": "typecheck",
+      "requirement_ids": [
+        "NOTICE"
+      ]
+    }
+  ]
+}

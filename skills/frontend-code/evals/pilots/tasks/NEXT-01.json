@@ -1,0 +1,68 @@
+{
+  "task_id": "NEXT-01",
+  "objective": "Corrija a transição de loading no App Router e preserve a interface pública e o visual aprovado.",
+  "approved_spec": {
+    "source": "Plano piloto T4",
+    "requirements": [
+      {
+        "id": "STATUS-READY",
+        "text": "A rota inicializa em loading e, ao terminar o trabalho simulado existente, anuncia o estado pronto.",
+        "acceptance": [
+          "Preserve export StatusPanel e prop readyLabel: string, página, heading, role=status, data-state e mensagens. O teste de navegador confirma HTML inicial e transição."
+        ]
+      }
+    ],
+    "product_decisions": [],
+    "design_contract": [
+      "Disponibilidade, Carregando… e Serviço disponível são os textos aprovados."
+    ]
+  },
+  "project": {
+    "root": ".",
+    "framework": null,
+    "version": null
+  },
+  "ownership": {
+    "owned_paths": [
+      "app/status-panel.tsx"
+    ],
+    "shared_paths": [],
+    "excluded_paths": []
+  },
+  "interfaces": [
+    {
+      "name": "StatusPanel",
+      "owner": "NEXT-01",
+      "contract": "Named export StatusPanel({ readyLabel }: { readyLabel: string }); role=status; data-state=loading|ready",
+      "status": "approved",
+      "consumers": [
+        "app/page.tsx"
+      ]
+    }
+  ],
+  "dependencies": [],
+  "constraints": [
+    "Trabalhe nos arquivos atribuídos. Use os scripts da fixture que correspondem aos critérios."
+  ],
+  "open_questions": [],
+  "verification": [
+    {
+      "script": "typecheck",
+      "requirement_ids": [
+        "STATUS-READY"
+      ]
+    },
+    {
+      "script": "build",
+      "requirement_ids": [
+        "STATUS-READY"
+      ]
+    },
+    {
+      "script": "check:status",
+      "requirement_ids": [
+        "STATUS-READY"
+      ]
+    }
+  ]
+}

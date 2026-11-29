@@ -1,0 +1,16 @@
+{
+  "name": "catalog-pilot",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "build": "vite build",
+    "check:filter": "playwright test checks/filter.spec.mjs",
+    "check:model": "node --test checks/model.test.mjs",
+    "check:label": "node checks/copy.mjs label",
+    "check:notice": "node checks/copy.mjs notice"
+  },
+  "dependencies": { "react": "19.2.8", "react-dom": "19.2.8" },
+  "devDependencies": { "typescript": "5.9.3", "vite": "7.3.8" }
+}

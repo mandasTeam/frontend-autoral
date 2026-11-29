@@ -1,0 +1,50 @@
+{
+  "task_id": "PAR-B",
+  "objective": "Aplique o aviso aprovado do catálogo.",
+  "approved_spec": {
+    "source": "Plano piloto T4",
+    "requirements": [
+      {
+        "id": "NOTICE",
+        "text": "Atualize somente o export notice para Seleção de demonstração.",
+        "acceptance": [
+          "Preserve o named export notice como string."
+        ]
+      }
+    ],
+    "product_decisions": [],
+    "design_contract": []
+  },
+  "project": {
+    "root": ".",
+    "framework": null,
+    "version": null
+  },
+  "ownership": {
+    "owned_paths": [
+      "src/notice.ts"
+    ],
+    "shared_paths": [],
+    "excluded_paths": []
+  },
+  "interfaces": [],
+  "dependencies": [],
+  "constraints": [
+    "Trabalhe nos arquivos atribuídos. Use os scripts da fixture que correspondem aos critérios."
+  ],
+  "open_questions": [],
+  "verification": [
+    {
+      "script": "check:notice",
+      "requirement_ids": [
+        "NOTICE"
+      ]
+    },
+    {
+      "script": "typecheck",
+      "requirement_ids": [
+        "NOTICE"
+      ]
+    }
+  ]
+}
