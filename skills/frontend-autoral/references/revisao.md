@@ -66,7 +66,7 @@ node <skill>/scripts/shoot.mjs <url-ou-arquivo> <projeto>/shots
 Salva `desktop-fold.png`, `desktop-full.png`, `mobile-fold.png`, `mobile-full.png` e acusa erro de
 console, rolagem horizontal e fonte que não carregou (código 1 = falha bloqueante).
 
-Se a sessão tiver um navegador (Claude in Chrome, navegador embutido), ele também serve.
+Se a sessão tiver um navegador controlável (extensão de navegador, navegador embutido), ele também serve.
 **Julgue só as imagens.** Se o problema aparece no screenshot, ele é real, diga o código o que
 disser.
 

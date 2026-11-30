@@ -1,0 +1,18 @@
+[
+  {"consulta": "Implemente os critérios aprovados deste componente React e devolva os arquivos alterados e as verificações.", "deve_disparar": true},
+  {"consulta": "Corrija o tipo TypeScript incompatível no formulário que já existe.", "deve_disparar": true},
+  {"consulta": "Essa rota Next App Router não sai do loading, pode corrigir e preservar a UI atual?", "deve_disparar": true},
+  {"consulta": "Implemente a story já definida pela equipe no front-end React.", "deve_disparar": true},
+  {"consulta": "Refatore o estado client desta SPA Vite sem mudar os critérios aprovados.", "deve_disparar": true},
+  {"consulta": "Divida entre agentes a implementação TypeScript desta tela, com handoff por arquivo.", "deve_disparar": true},
+  {"consulta": "Implemente o componente de acordo com o design system e o contrato de API aprovados.", "deve_disparar": true},
+  {"consulta": "Revise os testes e rode o typecheck do código front-end que mudou.", "deve_disparar": true},
+  {"consulta": "Deixe minha landing page mais bonita e invente uma marca para ela.", "deve_disparar": false, "vizinha": "frontend-autoral"},
+  {"consulta": "Decida como deve funcionar o onboarding deste produto; ainda não existe especificação.", "deve_disparar": false, "vizinha": "product-owner"},
+  {"consulta": "Escreva a copy de marketing para esta tela React.", "deve_disparar": false, "vizinha": "frontend-autoral"},
+  {"consulta": "Crie um backend Node e publique tudo em produção.", "deve_disparar": false, "vizinha": "devops"},
+  {"consulta": "Avalie visualmente se a paleta desta marca transmite confiança.", "deve_disparar": false, "vizinha": "frontend-autoral"},
+  {"consulta": "Me sugira a jornada de negócio para cadastrar clientes.", "deve_disparar": false, "vizinha": "product-owner"},
+  {"consulta": "Gere um logo SVG para meu app feito em React.", "deve_disparar": false, "vizinha": "frontend-autoral"},
+  {"consulta": "Escolha entre Vue e React para lançar este produto.", "deve_disparar": false, "vizinha": "product-owner"}
+]
