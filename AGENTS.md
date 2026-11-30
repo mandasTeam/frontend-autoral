@@ -1,31 +1,30 @@
 # Para quem mantém este repositório
 
-## Skill de código frontend
+Os produtos são os dois agentes em `agents/`: `frontend-autoral.md` (design) e `frontend-code.md`
+(código). Cada ficha carrega o contrato JSON, as ferramentas com risco e os limites, e aponta por
+caminho relativo para as skills que usa em `skills/`. Mantenha `agents/` e `skills/` lado a lado e
+nada específico de um assistente ou fornecedor de modelo no repositório: as fichas e as skills
+precisam funcionar com qualquer orquestrador.
 
-A skill distribuída fica em `skills/frontend-code/`. Mantenha perfil, contrato e guias técnicos ligados a partir de `SKILL.md`. Ao alterar uma regra, rode o caso afetado com a versão anterior e com a proposta. Mantenha a saída bruta de cada rodada fora do repositório e registre os resultados reproduzíveis no relatório.
-
-Execute os testes do adaptador a partir da raiz do repositório.
-
-```bash
-python -B -m unittest discover -s skills/frontend-code/evals -p 'test_codex_workflow.py'
-```
-
-Siga as instruções dos [pilotos](skills/frontend-code/evals/pilots/README.md) para verificar React/Vite e Next App Router. Use os scripts da [skill-author](https://github.com/mandasTeam/skill-author/tree/main/skills/skill-author/scripts) para auditoria e pontuação.
-
-## Skill de Design frontend
-
-A skill em `skills/frontend-autoral/` é o produto; o resto serve para provar que ela funciona.
-Ao mudar uma regra, rode os casos de `evals/` com e sem a skill e compare as screenshots.
-Rodadas de avaliação vão para fora do repo.
+Ao mudar uma ficha ou uma skill, rode os casos afetados em `evals/<agente>/casos.json` com a versão
+anterior e com a proposta, cada execução num subagente ou sessão de contexto limpo, e pontue com o
+`pontuar_evals.py` do [agent-author](https://github.com/mandasTeam/agent-author). Rodadas de
+avaliação vão para fora do repo (ou para `evals/frontend-code/pilots/.runs/`, ignorada pelo git).
+Na skill de design, compare também as screenshots.
 
 ## Comandos
 
 ```bash
+python -m unittest discover -s tests                                   # as fichas acham todas as skills
+python <agent-author>/skills/agent-author/scripts/auditar_agente.py agents/   # contrato das fichas
+python <agent-author>/tools/auditar_skill.py skills/                   # forma das skills
 for f in skills/frontend-autoral/scripts/*.mjs skills/frontend-autoral/vendor/taste-skill/scripts/*.mjs; do node --check "$f"; done
 node skills/frontend-autoral/scripts/achar-chrome.mjs           # acha um navegador para o inspetor
 python skills/frontend-autoral/vendor/logo-design/scripts/svg_audit.py <um.svg>   # scripts de ícone rodam
-claude plugin eval . --allow-tools Write,Edit,Bash             # casos com e sem a skill (cobrado)
 ```
+
+Os pilotos do `frontend-code` (React/Vite e Next App Router) têm o próprio guia em
+[`evals/frontend-code/pilots/README.md`](evals/frontend-code/pilots/README.md).
 
 `vendor/` é código de terceiros (MIT). Não edite lá dentro sem registrar a mudança em
 `skills/frontend-autoral/vendor/README.md`; regra da casa que difere da original entra pelo
@@ -40,7 +39,7 @@ precisa saber de onde ela veio.
 |---|---|---|
 | Lista de proibições do Igor | `references/cliches.md` inteiro (seções 2 a 10) e a regra final | — |
 | `mandasTeam/readme-designer` e `team-docs/BRAND.md` | fluxo com "Pronto quando"; plano de design antes do código; ousadia num lugar só; "tire um acessório"; formato do `DESIGN.md` (parece/não parece, tabela de contraste, faça/não faça); preferências do Igor | pipeline de SVG e texto em path (específico de README) |
-| `mandasTeam/skill-author` | description com gatilho no começo; motivo junto da regra; modos com gatilho explícito; casos antes do texto | — |
+| `mandasTeam/agent-author` (antes `skill-author`) | description com gatilho no começo; motivo junto da regra; modos com gatilho explícito; casos antes do texto | — |
 | `anthropics/skills` → `frontend-design` | partir do assunto; os cinco visuais padrão de IA e a moldura de template; wireframe ASCII; teste "um prompt parecido cairia aqui?"; regras de copy de interface | persona de "diretor de estúdio" |
 | `vercel-labs/agent-skills` → `web-design-guidelines`, `react-best-practices`, `writing-guidelines` | `references/ux.md` (acessibilidade, foco, formulários, movimento, desempenho, localização); relatório `arquivo:linha` no modo revisão; marcas de texto de IA | Title Case em títulos (conflita com caixa de frase, adotada) |
 | `Motionsites-AI/claude-skill` | decidir em vez de interrogar; ideia-assinatura; prioridade de mídia real; olhar → dar nota → corrigir (média ≥ 8, nada < 7, até 3 rodadas); falhas bloqueantes; flash branco, `100dvh` | quebrar título à mão e rótulos mono espaçados (conflitam com a lista do Igor); bloco patrocinado |

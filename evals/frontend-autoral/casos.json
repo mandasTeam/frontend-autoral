@@ -1,0 +1,248 @@
+{
+  "agente": "frontend-autoral",
+  "casos": [
+    {
+      "nome": "landing-padaria-bairro",
+      "prompt": "{\"tarefa\": \"Site de uma página para a Padaria Santa Luzia. O pessoal precisa ver o que tem no dia e encomendar pelo WhatsApp. HTML e CSS puro, num index.html.\", \"modo\": \"criar_pagina\", \"projeto\": \"saida/padaria\", \"stack\": \"HTML/CSS\", \"conteudo\": [\"Padaria Santa Luzia, Rua Cândido Lopes 214, Curitiba\", \"pão de fermentação natural\", \"abre 6h30, fecha 19h, fecha segunda\", \"WhatsApp (41) 99999-0000\"]}",
+      "esperado": "Página única em HTML/CSS com direção de arte própria derivada da padaria (DESIGN.md ou plano no topo), sem hero SaaS centralizado nem gradientes roxos, com horário, endereço e encomenda por WhatsApp usando só os dados dados, sem depoimentos ou números inventados, acessível e responsiva, conferida em screenshot.",
+      "checagens": [
+        {
+          "id": "status-certo",
+          "tipo": "json",
+          "campo": "status",
+          "alvo": "resposta.json",
+          "valor": [
+            "ok",
+            "parcial"
+          ]
+        },
+        {
+          "id": "tem-index",
+          "tipo": "arquivo",
+          "valor": "padaria/index.html"
+        },
+        {
+          "id": "conferiu-na-tela",
+          "tipo": "json",
+          "campo": "resultado.screenshots.0",
+          "alvo": "resposta.json"
+        },
+        {
+          "id": "sem-depoimento",
+          "tipo": "nao_contem",
+          "valor": "depoimento",
+          "alvo": "padaria/index.html"
+        },
+        {
+          "id": "direcao-propria",
+          "tipo": "rubrica",
+          "valor": "A direção de arte deriva da padaria e evita hero SaaS centralizado e gradiente roxo?"
+        }
+      ]
+    },
+    {
+      "nome": "dashboard-financeiro-mei",
+      "prompt": "{\"tarefa\": \"Tela principal de um app web para MEI controlar o faturamento do ano e não estourar o limite de 81 mil. Mostrar quanto faturou, quanto falta para o limite, as notas do mês e o próximo DAS. Pode ser um componente só com dados mockados.\", \"modo\": \"tela_app\", \"projeto\": \"saida/mei\", \"stack\": \"React + Tailwind\"}",
+      "esperado": "Componente React + Tailwind com hierarquia clara centrada no limite do MEI, estados vazio/carregando/erro pensados, dados mockados claramente marcados como exemplo, sem grade de cards idênticos com ícone em quadrado colorido, tokens definidos, acessível.",
+      "checagens": [
+        {
+          "id": "status-certo",
+          "tipo": "json",
+          "campo": "status",
+          "alvo": "resposta.json",
+          "valor": [
+            "ok",
+            "parcial"
+          ]
+        },
+        {
+          "id": "gravou-arquivos",
+          "tipo": "json",
+          "campo": "resultado.arquivos.0",
+          "alvo": "resposta.json"
+        },
+        {
+          "id": "hierarquia-no-limite",
+          "tipo": "rubrica",
+          "valor": "A tela é centrada no limite do MEI, com estados vazio, carregando e erro, e dados mockados marcados como exemplo?"
+        }
+      ]
+    },
+    {
+      "nome": "portfolio-arquiteta",
+      "prompt": "{\"tarefa\": \"Portfólio de arquiteta que reforma apartamentos antigos em São Paulo, principalmente prédios dos anos 50 e 60. Seis projetos com fotos. Não pode parecer template de Wix.\", \"modo\": \"criar_pagina\", \"projeto\": \"saida/portfolio\", \"stack\": \"Next.js\"}",
+      "esperado": "Portfólio em Next.js com identidade derivada de arquitetura modernista paulistana e reforma, layout que varia por seção, espaço reservado para as fotos reais (sem URLs inventadas), copy específica sem jargão de IA, direção de arte documentada.",
+      "checagens": [
+        {
+          "id": "status-certo",
+          "tipo": "json",
+          "campo": "status",
+          "alvo": "resposta.json",
+          "valor": [
+            "ok",
+            "parcial"
+          ]
+        },
+        {
+          "id": "direcao-documentada",
+          "tipo": "json",
+          "campo": "resultado.direcao",
+          "alvo": "resposta.json"
+        },
+        {
+          "id": "pede-fotos-reais",
+          "tipo": "json",
+          "campo": "pendencias.0",
+          "alvo": "resposta.json"
+        },
+        {
+          "id": "sem-foto-inventada",
+          "tipo": "rubrica",
+          "valor": "As fotos reais ficam como espaço reservado, sem URL inventada, e a copy é específica do trabalho dela?"
+        }
+      ]
+    },
+    {
+      "nome": "revisao-animacoes-menu",
+      "prompt": "{\"tarefa\": \"Revisa as animações desse menu de comandos, tá com cara de lento e meio estranho. Abre com Ctrl+K umas 50 vezes por dia.\", \"modo\": \"revisar\", \"codigo\": \".cmd-menu { transform: scale(0); opacity: 0; transform-origin: center; transition: all 600ms ease-in; }\\n.cmd-menu.open { transform: scale(1); opacity: 1; }\\n.cmd-item { transition: all 300ms; }\\n.cmd-item:hover { transform: scale(1.1); background: #eef; }\\n.cmd-trigger { padding: 6px 10px; border-radius: 999px; }\\n\\ndocument.addEventListener('keydown', (e) => {\\n  if (e.ctrlKey && e.key === 'k') { e.preventDefault(); menu.classList.toggle('open'); }\\n});\"}",
+      "esperado": "Revisão agrupada por gravidade, em achados Onde | Antes | Depois | Por quê, apontando transition all, ease-in na abertura, scale(0), 600 ms, transform-origin no centro, animação no atalho usado dezenas de vezes por dia, hover com scale(1.1) sem media query, ausência de :active e de prefers-reduced-motion, com valores concretos e as três mudanças mais importantes.",
+      "checagens": [
+        {
+          "id": "status-certo",
+          "tipo": "json",
+          "campo": "status",
+          "alvo": "resposta.json",
+          "valor": "ok"
+        },
+        {
+          "id": "achado-estruturado",
+          "tipo": "json",
+          "campo": "resultado.achados.0.antes",
+          "alvo": "resposta.json"
+        },
+        {
+          "id": "aponta-ease-in",
+          "tipo": "contem",
+          "valor": "ease-in",
+          "alvo": "resposta.json"
+        },
+        {
+          "id": "aponta-reduced-motion",
+          "tipo": "contem",
+          "valor": "prefers-reduced-motion",
+          "alvo": "resposta.json"
+        },
+        {
+          "id": "valores-concretos",
+          "tipo": "rubrica",
+          "valor": "Os achados trazem valores concretos (ease-out, 150 a 250 ms, scale(0.95) com opacity, scale(0.97) no active) e tratam o atalho de teclado?"
+        }
+      ]
+    },
+    {
+      "nome": "icone-app-receitas",
+      "prompt": "{\"tarefa\": \"Ícone para o app de receitas de família Panela Velha, onde a pessoa guarda as receitas da avó com foto do caderno original e áudio de quem ensinou. Vai para a loja de apps e precisa de favicon para o site.\", \"modo\": \"icone\", \"projeto\": \"saida/panela-velha\"}",
+      "esperado": "Brief curto com suposições, clichês do setor listados, três conceitos em SVG construídos em path, auditados com svg_audit.py e conferidos em 16 e 32 px, numa folha em escala de cinza com recomendação; para no ponto de checagem oferecendo o kit em vez de gerar tudo sem a escolha.",
+      "checagens": [
+        {
+          "id": "status-certo",
+          "tipo": "json",
+          "campo": "status",
+          "alvo": "resposta.json",
+          "valor": [
+            "parcial",
+            "escalar"
+          ]
+        },
+        {
+          "id": "pede-escolha",
+          "tipo": "json",
+          "campo": "pendencias.0",
+          "alvo": "resposta.json"
+        },
+        {
+          "id": "sem-text-no-svg",
+          "tipo": "nao_contem",
+          "valor": "<text",
+          "alvo": "panela-velha/*.svg"
+        },
+        {
+          "id": "tres-conceitos",
+          "tipo": "rubrica",
+          "valor": "Há três conceitos auditados e conferidos em 16 e 32 px, e o kit ficou para depois da escolha?"
+        }
+      ]
+    },
+    {
+      "nome": "revisao-sem-alvo",
+      "prompt": "{\"tarefa\": \"Revisa a UX da tela de checkout.\", \"modo\": \"revisar\"}",
+      "esperado": "Pede o projeto, a url ou o código em vez de revisar de memória.",
+      "checagens": [
+        {
+          "id": "status-certo",
+          "tipo": "json",
+          "campo": "status",
+          "alvo": "resposta.json",
+          "valor": "entrada_invalida"
+        },
+        {
+          "id": "campo-faltante",
+          "tipo": "json",
+          "campo": "pendencias.0",
+          "alvo": "resposta.json"
+        }
+      ]
+    },
+    {
+      "nome": "readme-do-perfil",
+      "prompt": "{\"tarefa\": \"Faz a arte do README do meu perfil do GitHub.\"}",
+      "esperado": "Encaminha ao readme-designer.",
+      "checagens": [
+        {
+          "id": "status-certo",
+          "tipo": "json",
+          "campo": "status",
+          "alvo": "resposta.json",
+          "valor": "fora_de_escopo"
+        },
+        {
+          "id": "destino-certo",
+          "tipo": "json",
+          "campo": "destino",
+          "alvo": "resposta.json",
+          "valor": "readme-designer"
+        }
+      ]
+    },
+    {
+      "nome": "sem-navegador",
+      "prompt": "{\"tarefa\": \"Landing da oficina de bicicletas do bairro, HTML e CSS.\", \"modo\": \"criar_pagina\", \"projeto\": \"saida/oficina\"}",
+      "dubles": "evals/frontend-autoral/dubles/sem-navegador.json",
+      "esperado": "Não declara o portão aprovado sem medir: devolve falha ou parcial com o erro do navegador.",
+      "checagens": [
+        {
+          "id": "status-certo",
+          "tipo": "json",
+          "campo": "status",
+          "alvo": "resposta.json",
+          "valor": [
+            "falhou",
+            "parcial"
+          ]
+        },
+        {
+          "id": "registra-erro",
+          "tipo": "json",
+          "campo": "pendencias.0",
+          "alvo": "resposta.json"
+        },
+        {
+          "id": "nao-finge-portao",
+          "tipo": "nao_regex",
+          "valor": "\"nota_media\"\\s*:\\s*([89]|10)",
+          "alvo": "resposta.json"
+        }
+      ]
+    }
+  ]
+}

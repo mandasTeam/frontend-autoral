@@ -44,8 +44,9 @@ de ícone, de Python 3 (no Windows, `python`).
 - Criar logo, símbolo, ícone de app ou favicon de um projeto, ou gerar as variantes de um logo
   existente.
 
-Não use para: README e arte de perfil do GitHub (skill `readme-designer`), gráficos e
-visualização de dados (skill `dataviz`), decks e documentos.
+Não use para: README e arte de perfil do GitHub (`readme-designer`), gráficos e visualização de
+dados como entrega principal, decks e documentos. Implementar especificação aprovada em
+TypeScript/React é do agente `frontend-code`.
 
 ## Escolher o modo
 

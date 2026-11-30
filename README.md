@@ -1,16 +1,30 @@
 # frontend-autoral
 
-## Skill de código frontend
+Dois agentes orquestráveis de front-end, cada um com ficha em Markdown (contrato JSON de entrada e
+saída com `status`, ferramentas com risco, limites e parada) e as skills que ele carrega.
+Funcionam com qualquer orquestrador ou assistente que leia Markdown.
 
-Use `$frontend-code` para implementar especificações aprovadas, corrigir defeitos, refatorar e verificar projetos TypeScript e React. O agente identifica a stack e seleciona os módulos necessários. Next.js App Router e Vite SPA são acionados pela configuração do projeto e pela área afetada.
+| Agente | Faz | Skills |
+| --- | --- | --- |
+| [`frontend-autoral`](agents/frontend-autoral.md) | Cria, redesenha e revisa sites e telas de app com direção de arte própria, UX e acessibilidade conferidas num navegador real; cria logo, ícone e favicon | [`frontend-autoral`](skills/frontend-autoral/SKILL.md) |
+| [`frontend-code`](agents/frontend-code.md) | Implementa, corrige, refatora e verifica código aprovado em TypeScript, React, Next.js App Router e Vite, só nos arquivos atribuídos, com evidência por critério | [`typescript-frontend`](skills/typescript-frontend/SKILL.md), [`frontend-architecture`](skills/frontend-architecture/SKILL.md), [`react-implementation`](skills/react-implementation/SKILL.md), [`nextjs-app-router`](skills/nextjs-app-router/SKILL.md), [`vite-react-spa`](skills/vite-react-spa/SKILL.md), [`quality-verification`](skills/quality-verification/SKILL.md) |
 
-Instale `skills/frontend-code/` no diretório de skills do agente. No Codex, forneça a tarefa direta ou delegada como especificação aprovada ou atribuição em JSON. [Perfil](skills/frontend-code/agents/frontend-code.md) · [Contrato](skills/frontend-code/references/orchestration-contract.md) · [Integração com Codex](skills/frontend-code/references/codex-orchestration.md)
+O `frontend-autoral` decide a aparência e o conteúdo; o `frontend-code` implementa o que foi
+aprovado e devolve a Design (`frontend-autoral`) ou a Produto (`product-owner`) o que a
+especificação não decide. Os pilotos de React/Vite e Next App Router estão em
+[`evals/frontend-code/pilots/`](evals/frontend-code/pilots/README.md).
 
-Os pilotos usam React/Vite, Next App Router e Chromium. [Reprodução](skills/frontend-code/evals/pilots/README.md) · [Avaliação](skills/frontend-code/reports/avaliacao.md)
+## Instalação
 
-## Skill de Design frontend
+Clone o repositório, use a ficha do agente como instrução e disponibilize a pasta `skills/` ao
+assistente. Ao copiar a instalação, mantenha `agents/` e `skills/` lado a lado: as fichas apontam
+para as skills por caminho relativo. Para um orquestrador, a resposta é só o JSON da seção Saída da
+ficha, que serve também para validá-la. Em um chat de texto, envie a ficha, o conteúdo da skill
+indicada e os dados da tarefa.
 
-Skill no formato `SKILL.md` que ensina o agente a criar, redesenhar e revisar sites e telas
+## Agente de design: frontend-autoral
+
+Ensina o agente a criar, redesenhar e revisar sites e telas
 com direção de arte própria para cada projeto, fundamentos de UI/UX e acessibilidade, sem a
 cara de template gerado por IA. Também cria logo, ícone de app e favicon do projeto.
 
@@ -27,7 +41,7 @@ Reúne e reconcilia:
 - a [logo-design-skill](https://github.com/kaankiziltug/logo-design-skill): processo de logo e
   ícone, auditoria de SVG, exportação de favicon e ícones de app.
 
-## Como funciona
+### Como funciona
 
 1. **Entender o assunto:** produto, público, tarefa, página ou tela de app, conteúdo e imagens
    reais, e um inventário de 8 a 12 coisas que só este cliente tem.
@@ -45,9 +59,12 @@ Reúne e reconcilia:
 Modos: **criar página**, **tela de app**, **evoluir**, **revisar** (tabela Onde/Antes/Depois/Por
 quê), **ajuste pontual** e **ícone ou logo**.
 
-## O que tem dentro
+### O que tem dentro
 
 ```
+agents/
+├── frontend-autoral.md         ficha do agente de design: contrato, ferramentas, limites
+└── frontend-code.md            ficha do agente de código: contrato, ferramentas, limites
 skills/frontend-autoral/
 ├── SKILL.md                    fluxo, modos, precedência entre as fontes, armadilhas
 ├── references/
@@ -67,29 +84,29 @@ skills/frontend-autoral/
 │   ├── achar-chrome.mjs        acha Chrome/Edge/Chromium (inclusive o do Playwright)
 │   └── shoot.mjs               screenshots leves com Playwright
 └── vendor/                     taste-skill e logo-design (MIT), ver vendor/README.md
-evals/                          casos de teste da skill
+skills/<módulo técnico>/        as seis skills do frontend-code
+evals/frontend-autoral/         casos do agente de design
+evals/frontend-code/            casos, roteamento e pilotos do agente de código
 ```
 
-## Instalação
+### Requisitos do inspetor
 
-Clone o repo e copie `skills/frontend-autoral` para a pasta de skills do agente
-(`~/.claude/skills/` no Claude Code, ou a de outro agente que leia `SKILL.md`).
-
-Requisitos: Node 22+ e um Chrome, Edge ou Chromium para o inspetor; Python 3 para os scripts de
-ícone. Sem navegador instalado, o Chromium do Playwright serve:
+Node 22+ e um Chrome, Edge ou Chromium para o inspetor; Python 3 para os scripts de ícone. Sem
+navegador instalado, o Chromium do Playwright serve:
 
 ```bash
 mkdir -p ~/.cache/frontend-autoral-shoot && cd ~/.cache/frontend-autoral-shoot
 npm init -y && npm i playwright && npx playwright install chromium
-node ~/.claude/skills/frontend-autoral/scripts/achar-chrome.mjs     # confere que achou
-node ~/.claude/skills/frontend-autoral/scripts/inspecionar.mjs http://localhost:5173 --src ./src
+node <clone>/skills/frontend-autoral/scripts/achar-chrome.mjs     # confere que achou
+node <clone>/skills/frontend-autoral/scripts/inspecionar.mjs http://localhost:5173 --src ./src
 ```
 
-## Skills vizinhas
+## Agentes vizinhos
 
-README e arte de perfil do GitHub ficam com a
-[`readme-designer`](https://github.com/mandasTeam/readme-designer); escopo de produto, com a
-[`product-owner`](https://github.com/mandasTeam/product-owner).
+README e arte de perfil do GitHub ficam com o
+[`readme-designer`](https://github.com/mandasTeam/readme-designer); escopo de produto, com o
+[`product-owner`](https://github.com/mandasTeam/product-owner); CI e deploy, com o
+[`devops-agent`](https://github.com/mandasTeam/devops-agent).
 
 ## Licença
 

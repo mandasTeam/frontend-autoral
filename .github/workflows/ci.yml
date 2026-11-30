@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  agentes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Obter auditores da organização
+        uses: actions/checkout@v4
+        with:
+          repository: mandasTeam/agent-author
+          ref: e63d2561be17a92a13da3e86c64b1f63dc84b420
+          path: .auditores
+          persist-credentials: false
+      - name: Auditar as fichas
+        run: python .auditores/skills/agent-author/scripts/auditar_agente.py agents/
+      - name: Verificar instalação portátil
+        run: python -m unittest discover -s tests -v
+      - name: Os casos de avaliação são JSON válido
+        run: python -c "import glob, json; [json.load(open(p, encoding='utf-8')) for p in glob.glob('evals/*/*.json') + glob.glob('evals/*/dubles/*.json') + glob.glob('evals/frontend-code/pilots/tasks/*.json')]"
+      - name: Scripts da skill de design têm sintaxe válida
+        run: for f in skills/frontend-autoral/scripts/*.mjs skills/frontend-autoral/vendor/taste-skill/scripts/*.mjs; do node --check "$f"; done
