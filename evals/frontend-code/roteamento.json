@@ -14,5 +14,9 @@
   {"consulta": "Avalie visualmente se a paleta desta marca transmite confiança.", "deve_disparar": false, "vizinha": "frontend-autoral"},
   {"consulta": "Me sugira a jornada de negócio para cadastrar clientes.", "deve_disparar": false, "vizinha": "product-owner"},
   {"consulta": "Gere um logo SVG para meu app feito em React.", "deve_disparar": false, "vizinha": "frontend-autoral"},
-  {"consulta": "Escolha entre Vue e React para lançar este produto.", "deve_disparar": false, "vizinha": "product-owner"}
+  {"consulta": "Escolha entre Vue e React para lançar este produto.", "deve_disparar": false, "vizinha": "product-owner"},
+  {"consulta": "Implemente este site cinematográfico a partir da mídia, do storyboard e da UI já aprovados.", "deve_disparar": true},
+  {"consulta": "Corrija a animação que continua rodando depois de sair da rota e verifique o modo de movimento reduzido.", "deve_disparar": true},
+  {"consulta": "Defina a direção criativa, o storyboard e a coreografia do meu motion site.", "deve_disparar": false, "vizinha": "frontend-autoral"},
+  {"consulta": "Escolha a UI e a mídia que vão dar uma aparência cinematográfica à landing.", "deve_disparar": false, "vizinha": "frontend-autoral"}
 ]

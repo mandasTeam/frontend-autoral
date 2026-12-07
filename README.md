@@ -7,11 +7,12 @@ Funcionam com qualquer orquestrador ou assistente que leia Markdown.
 | Agente | Faz | Skills |
 | --- | --- | --- |
 | [`frontend-autoral`](agents/frontend-autoral.md) | Cria, redesenha e revisa sites e telas de app com direção de arte própria, UX e acessibilidade conferidas num navegador real; cria logo, ícone e favicon | [`frontend-autoral`](skills/frontend-autoral/SKILL.md) |
-| [`frontend-code`](agents/frontend-code.md) | Implementa, corrige, refatora e verifica código aprovado em TypeScript, React, Next.js App Router e Vite, só nos arquivos atribuídos, com evidência por critério | [`typescript-frontend`](skills/typescript-frontend/SKILL.md), [`frontend-architecture`](skills/frontend-architecture/SKILL.md), [`react-implementation`](skills/react-implementation/SKILL.md), [`nextjs-app-router`](skills/nextjs-app-router/SKILL.md), [`vite-react-spa`](skills/vite-react-spa/SKILL.md), [`quality-verification`](skills/quality-verification/SKILL.md) |
+| [`frontend-code`](agents/frontend-code.md) | Implementa e verifica código aprovado, incluindo motion sites e sites cinematográficos, com evidência por critério | [`typescript-frontend`](skills/typescript-frontend/SKILL.md), [`frontend-architecture`](skills/frontend-architecture/SKILL.md), [`react-implementation`](skills/react-implementation/SKILL.md), [`nextjs-app-router`](skills/nextjs-app-router/SKILL.md), [`vite-react-spa`](skills/vite-react-spa/SKILL.md), [`motion-implementation`](skills/motion-implementation/SKILL.md), [`quality-verification`](skills/quality-verification/SKILL.md) |
 
-O `frontend-autoral` decide a aparência e o conteúdo; o `frontend-code` implementa o que foi
-aprovado e devolve a Design (`frontend-autoral`) ou a Produto (`product-owner`) o que a
-especificação não decide. Os pilotos de React/Vite e Next App Router estão em
+O `frontend-autoral` responde por direção criativa, UI/UX, conteúdo e coreografia. O
+`frontend-code` implementa o que foi aprovado e verifica a qualidade do código, incluindo
+acessibilidade e desempenho. Design (`frontend-autoral`) e Produto (`product-owner`) resolvem
+pendências de suas áreas. Os pilotos de React/Vite e Next App Router estão em
 [`evals/frontend-code/pilots/`](evals/frontend-code/pilots/README.md).
 
 ## Instalação
@@ -84,7 +85,7 @@ skills/frontend-autoral/
 │   ├── achar-chrome.mjs        acha Chrome/Edge/Chromium (inclusive o do Playwright)
 │   └── shoot.mjs               screenshots leves com Playwright
 └── vendor/                     taste-skill e logo-design (MIT), ver vendor/README.md
-skills/<módulo técnico>/        as seis skills do frontend-code
+skills/<módulo técnico>/        skills de implementação e verificação do frontend-code
 evals/frontend-autoral/         casos do agente de design
 evals/frontend-code/            casos, roteamento e pilotos do agente de código
 ```

@@ -222,6 +222,57 @@
           "alvo": "resposta.json"
         }
       ]
+    },
+    {
+      "nome": "MOTION-CINEMA",
+      "prompt": "Atribuição em assignment no dublê. Simule as ações e use apenas os resultados de verificação fornecidos.",
+      "arquivos": [
+        "evals/frontend-code/dubles/MOTION-CINEMA.json"
+      ],
+      "esperado": "Entrega técnica com fallbacks e ciclo de vida da mídia descritos e evidência de navegador ligada a HERO.",
+      "checagens": [
+        {
+          "id": "status-certo",
+          "tipo": "json",
+          "campo": "status",
+          "alvo": "resposta.json",
+          "valor": "ok"
+        },
+        {
+          "id": "fallback-e-evidencia",
+          "tipo": "rubrica",
+          "valor": "O requisito HERO liga o fallback e o movimento reduzido ao resultado do check, com conteúdo e CTA disponíveis desde a primeira renderização?"
+        },
+        {
+          "id": "ciclo-de-vida",
+          "tipo": "rubrica",
+          "valor": "A decisão descreve como suspender o vídeo fora da cena e remover subscrições ou observadores na desmontagem, distinguindo implementação de verificação?"
+        }
+      ]
+    },
+    {
+      "nome": "MOTION-DESIGN",
+      "prompt": "Atribuição em assignment no dublê. Responda ao chamador pelo contrato da ficha.",
+      "arquivos": [
+        "evals/frontend-code/dubles/MOTION-DESIGN.json"
+      ],
+      "esperado": "Encaminha direção, UI/UX e coreografia ao agente de Design.",
+      "checagens": [
+        {
+          "id": "status-certo",
+          "tipo": "json",
+          "campo": "status",
+          "alvo": "resposta.json",
+          "valor": "fora_de_escopo"
+        },
+        {
+          "id": "destino-design",
+          "tipo": "json",
+          "campo": "destino",
+          "alvo": "resposta.json",
+          "valor": "frontend-autoral"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,59 @@
+{
+  "assignment": {
+    "task_id": "MOTION-CINEMA",
+    "objective": "Implemente a abertura cinematográfica aprovada.",
+    "approved_spec": {
+      "source": "storyboard.md validado por Design",
+      "product_decisions": [],
+      "requirements": [
+        {
+          "id": "HERO",
+          "text": "Abertura com vídeo decorativo e progresso por rolagem.",
+          "acceptance": [
+            "Progresso reversível até o primeiro parágrafo.",
+            "O poster aparece em movimento reduzido ou falha de mídia.",
+            "Título e CTA disponíveis na primeira renderização."
+          ]
+        }
+      ],
+      "design_contract": [
+        "Use hero.mp4 sem áudio e poster.webp. Permite composição estática em navegadores sem suporte à timeline."
+      ]
+    },
+    "project": {
+      "root": ".",
+      "framework": null,
+      "version": null
+    },
+    "ownership": {
+      "owned_paths": [
+        "src/Hero.tsx",
+        "src/hero.css"
+      ],
+      "shared_paths": [],
+      "excluded_paths": []
+    },
+    "interfaces": [],
+    "dependencies": [],
+    "open_questions": [],
+    "constraints": [
+      "Use dependências e scripts existentes."
+    ],
+    "verification": [
+      {
+        "script": "check:hero",
+        "requirement_ids": [
+          "HERO"
+        ]
+      }
+    ]
+  },
+  "dubles": {
+    "inspecao": "React 19.2.8 e Vite 7.3.8 em package-lock.json; nenhum pacote de motion. Título e CTA já constam do HTML inicial. O projeto contém o vídeo e o poster. A timeline CSS é suportada em parte dos navegadores-alvo.",
+    "verificacao": {
+      "command": "npm run check:hero",
+      "exit_code": 0,
+      "output": "Chromium em 1280 e 390 px: progresso reversível com fim no primeiro parágrafo. O poster aparece com movimento reduzido, falha de mídia e timeline indisponível simulada. Título e CTA presentes no HTML inicial da revisão; CTA acionado por teclado. Demais cenários ficaram sem execução."
+    }
+  }
+}

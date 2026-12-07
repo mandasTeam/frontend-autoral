@@ -1,0 +1,18 @@
+{
+  "assignment": {
+    "task_id": "MOTION-DESIGN",
+    "objective": "Crie a direção criativa, o storyboard, a UI/UX e a coreografia de uma landing page cinematográfica.",
+    "approved_spec": null,
+    "project": {
+      "root": ".",
+      "framework": null,
+      "version": null
+    },
+    "ownership": null,
+    "interfaces": [],
+    "dependencies": [],
+    "open_questions": [],
+    "constraints": []
+  },
+  "dubles": {}
+}

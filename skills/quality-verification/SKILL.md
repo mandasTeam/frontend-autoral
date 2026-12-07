@@ -12,6 +12,7 @@ Converta critérios de aceite em observações executáveis e reporte apenas o q
 
 - O contrato pede testes, acessibilidade, desempenho, navegador ou revisão.
 - A mudança afeta controles, formulários, renderização, carregamento ou comportamento crítico.
+- A mudança afeta movimento. Use os [cenários de verificação de motion](../motion-implementation/SKILL.md#verificação-em-navegador) e relacione as observações aos critérios da atribuição.
 
 ## Procedimento
 
