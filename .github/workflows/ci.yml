@@ -36,6 +36,6 @@ jobs:
       - name: Verificar instalação portátil
         run: python -m unittest discover -s tests -v
       - name: Os casos de avaliação são JSON válido
-        run: python -c "import glob, json; [json.load(open(p, encoding='utf-8')) for p in glob.glob('evals/*/*.json') + glob.glob('evals/*/dubles/*.json') + glob.glob('evals/frontend-code/pilots/tasks/*.json')]"
+        run: python -c "import glob, json; [json.load(open(p, encoding='utf-8')) for p in glob.glob('evals/*/*.json') + glob.glob('evals/*/dubles/*.json')]"
       - name: Scripts da skill de design têm sintaxe válida
         run: for f in skills/frontend-autoral/scripts/*.mjs skills/frontend-autoral/vendor/taste-skill/scripts/*.mjs; do node --check "$f"; done

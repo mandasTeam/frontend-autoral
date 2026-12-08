@@ -1,18 +1,16 @@
 # frontend-autoral
 
-Dois agentes orquestráveis de front-end, cada um com ficha em Markdown (contrato JSON de entrada e
+O agente orquestrável de design de interface do time, com ficha em Markdown (contrato JSON de entrada e
 saída com `status`, ferramentas com risco, limites e parada) e as skills que ele carrega.
 Funcionam com qualquer orquestrador ou assistente que leia Markdown.
 
 | Agente | Faz | Skills |
 | --- | --- | --- |
 | [`frontend-autoral`](agents/frontend-autoral.md) | Cria, redesenha e revisa sites e telas de app com direção de arte própria, UX e acessibilidade conferidas num navegador real; cria logo, ícone e favicon | [`frontend-autoral`](skills/frontend-autoral/SKILL.md) |
-| [`frontend-code`](agents/frontend-code.md) | Implementa, corrige, refatora e verifica código aprovado em TypeScript, React, Next.js App Router e Vite, só nos arquivos atribuídos, com evidência por critério | [`typescript-frontend`](skills/typescript-frontend/SKILL.md), [`frontend-architecture`](skills/frontend-architecture/SKILL.md), [`react-implementation`](skills/react-implementation/SKILL.md), [`nextjs-app-router`](skills/nextjs-app-router/SKILL.md), [`vite-react-spa`](skills/vite-react-spa/SKILL.md), [`quality-verification`](skills/quality-verification/SKILL.md) |
 
-O `frontend-autoral` decide a aparência e o conteúdo; o `frontend-code` implementa o que foi
-aprovado e devolve a Design (`frontend-autoral`) ou a Produto (`product-owner`) o que a
-especificação não decide. Os pilotos de React/Vite e Next App Router estão em
-[`evals/frontend-code/pilots/`](evals/frontend-code/pilots/README.md).
+O `frontend-autoral` decide a aparência e o conteúdo. A implementação técnica em TypeScript,
+React, Next.js e Vite é do agente [`frontend-code`](https://github.com/mandasTeam/frontend-code),
+que mora no repositório próprio.
 
 ## Instalação num projeto
 
@@ -22,7 +20,7 @@ Requer Python 3.11+ e um clone deste repositório fora do projeto. As fichas em 
 ```bash
 git clone https://github.com/mandasTeam/frontend-autoral ../agentes/frontend-autoral
 cd <raiz-do-projeto>
-python ../agentes/frontend-autoral/tools/instalar.py . --plataforma claude --agente frontend-autoral   # ou codex, ou ambas
+python ../agentes/frontend-autoral/tools/instalar.py . --plataforma claude   # ou codex, ou ambas
 ```
 
 | Plataforma | Agente | Skills |
@@ -30,12 +28,7 @@ python ../agentes/frontend-autoral/tools/instalar.py . --plataforma claude --age
 | Claude Code | `.claude/agents/frontend-autoral.md` | `.claude/skills/frontend-autoral/` (com `references/`, `scripts/`, `vendor/`) |
 | Codex | `.codex/agents/frontend-autoral.toml` | `.agents/skills/frontend-autoral/` |
 
-- Sem `--agente`, o instalador põe também a cópia de `frontend-code` deste repositório. Ela é mais
-  antiga que a do repositório [frontend-code](https://github.com/mandasTeam/frontend-code) (falta o
-  módulo `motion-implementation` e `quality-verification` difere). Para o time, instale o
-  `frontend-code` de lá; se as duas cópias disputarem o mesmo arquivo, o instalador para sem
-  sobrescrever e lista os arquivos.
-- Instalação de usuário, para todos os projetos: `python tools/instalar.py ~ --plataforma ambas --agente frontend-autoral`.
+- Instalação de usuário, para todos os projetos: `python tools/instalar.py ~ --plataforma ambas`.
 - No Codex, `.codex/agents/` só carrega em projeto confiável (`trust_level = "trusted"`).
 - O inspetor precisa de Node 22+ e de um Chrome, Edge ou Chromium (veja [Requisitos do inspetor](#requisitos-do-inspetor)).
 
@@ -60,6 +53,11 @@ Também com `@"frontend-autoral (agent)"` ou `claude --agent frontend-autoral`.
 ```text
 Crie um subagente do tipo frontend-autoral e peça a ele: revisar a página inicial em http://localhost:5173 (código em ./src) ... (o mesmo pedido)
 ```
+
+> Num projeto com o fluxo do time ligado (`--fluxo-do-time`), a guarda só deixa criar subagente pelo
+> caminho product-owner → devops → executores. Para rodar este agente sozinho ali, use
+> `claude --agent frontend-autoral` (a sessão inteira vira o agente) ou um projeto sem a guarda; o pedido
+> "crie um subagente do tipo frontend-autoral" só passa quando vem de quem pode chamá-lo.
 
 ### Chamada de um orquestrador
 
@@ -123,8 +121,7 @@ quê), **ajuste pontual** e **ícone ou logo**.
 
 ```
 agents/
-├── frontend-autoral.md         ficha do agente de design: contrato, ferramentas, limites
-└── frontend-code.md            ficha do agente de código: contrato, ferramentas, limites
+└── frontend-autoral.md         ficha do agente de design: contrato, ferramentas, limites
 skills/frontend-autoral/
 ├── SKILL.md                    fluxo, modos, precedência entre as fontes, armadilhas
 ├── references/
@@ -144,9 +141,7 @@ skills/frontend-autoral/
 │   ├── achar-chrome.mjs        acha Chrome/Edge/Chromium (inclusive o do Playwright)
 │   └── shoot.mjs               screenshots leves com Playwright
 └── vendor/                     taste-skill e logo-design (MIT), ver vendor/README.md
-skills/<módulo técnico>/        as seis skills do frontend-code
 evals/frontend-autoral/         casos do agente de design
-evals/frontend-code/            casos, roteamento e pilotos do agente de código
 ```
 
 ### Requisitos do inspetor
@@ -172,58 +167,83 @@ CHROME_PATH=/tmp/chrome-root.sh node <skill>/scripts/inspecionar.mjs http://loca
 
 ## Fluxo do time, cada agente no seu contexto
 
-O ganho do time vem da independência: quem verifica não escreveu o código e quem aceita não fez a
-entrega. Por isso cada papel roda como um agente separado, com o próprio contexto, e só o
-orquestrador vê o conjunto. Instale cada agente a partir do próprio repositório no mesmo projeto:
+O fluxo começa no **product-owner**, que fecha o escopo (o MVP) e manda o pacote ao **devops**. O
+devops é o único que atribui tarefas aos executores (**frontend-autoral**, **frontend-code**,
+**qa**) e devolve ao PO o relatório, que o PO aceita ou devolve. Cada agente roda no próprio
+contexto: quem verifica não escreveu o código e quem aceita não fez a entrega.
 
-```bash
-for repo in devops-agent frontend-autoral frontend-code qa-agent; do
-  git clone https://github.com/mandasTeam/$repo ../agentes/$repo
-done
-python ../agentes/devops-agent/tools/instalar.py . --plataforma ambas
-python ../agentes/frontend-autoral/tools/instalar.py . --plataforma ambas --agente frontend-autoral
-python ../agentes/frontend-code/tools/instalar.py . --plataforma ambas
-python ../agentes/qa-agent/tools/instalar.py . --plataforma ambas
+```text
+pessoa ─▶ product-owner ──pacote──▶ devops ──tarefa──▶ frontend-autoral
+              ▲                       │    ──tarefa──▶ frontend-code
+              └──────relatório────────┘    ──handoff─▶ qa (verifica o que o frontend-code fez)
 ```
 
-O `frontend-code` existe em dois repositórios com fichas diferentes; o comando acima instala o do
-repositório próprio e só o `frontend-autoral` do outro. Se os dois tentarem pôr o mesmo arquivo, o
-instalador para sem sobrescrever. O `product-owner` ainda não tem instalador: copie a ficha e as
-skills `po-*` à mão nas mesmas pastas (`.claude/agents/`, `.claude/skills/`, `.codex/agents/`,
-`.agents/skills/`) até o repositório dele ganhar os adaptadores.
+### Instalar o time num projeto
 
-O orquestrador é a sessão principal do Claude Code ou do Codex (ou um script com `claude -p` /
-`codex exec`). Ele não faz o trabalho dos agentes: monta a entrada de cada um, chama, valida o JSON
-de saída e decide o próximo passo pelo `status` e pelo `destino`.
+```bash
+for repo in product-owner devops-agent frontend-autoral frontend-code qa-agent; do
+  git clone https://github.com/mandasTeam/$repo ../agentes/$repo
+done
+for repo in product-owner frontend-autoral frontend-code qa-agent; do
+  python ../agentes/$repo/tools/instalar.py . --plataforma ambas
+done
+python ../agentes/devops-agent/tools/instalar.py . --plataforma ambas --fluxo-do-time
+```
 
-| Etapa | Agente | Recebe | Devolve | Próximo passo |
-| --- | --- | --- | --- | --- |
-| 1 | `product-owner` | pedido do solicitante | especificação com requisitos e critérios de aceite | aprovada → 2 |
-| 2 | `devops` | especificação, repositório, referência | ambiente, branch, CI e gates prontos; pendências | `ok` → 3 |
-| 3a | `frontend-autoral` | tarefa visual, conteúdo real | `DESIGN.md`, interface, screenshots, portão | `destino: frontend-code` → 3b |
-| 3b | `frontend-code` | `approved_spec`, `ownership`, `design_contract` | diff por arquivo, `checks`, `requirements` | `ok`/`parcial` → 4 |
-| 4 | `qa` | `approved_spec`, `project`, `ownership.test_paths`, handoffs da etapa 3 | veredito por critério e gate | `reprovado` → volta a 3b com `rodada + 1`; `aprovado` → 5 |
-| 5 | `product-owner` | especificação + relatório do QA | aceite ou recusa por critério | fim, ou nova rodada |
+### Como o caminho é garantido
 
-As linhas do `product-owner` não foram conferidas com a ficha dele nesta revisão (o repositório não
-estava acessível); confira o contrato em [product-owner](https://github.com/mandasTeam/product-owner).
+`--fluxo-do-time` instala uma guarda (`guarda_delegacao.py`, do devops-agent) como hook
+`PreToolUse` na criação de subagentes. Ela lê quem chama e quem seria criado e nega, antes de o
+subagente existir, qualquer par fora de `fluxo.json`. Em erro, ela nega (falha fechada).
 
-Regras do orquestrador:
+| Quem chama | Pode criar |
+| --- | --- |
+| sessão principal sem agente | só `product-owner` |
+| `product-owner` | só `devops` |
+| `devops` | só `frontend-autoral`, `frontend-code`, `qa` |
+| qualquer outro | ninguém |
 
-- Uma chamada nova por etapa, sem reaproveitar a conversa de outro agente. No Claude Code, cada
-  subagente já roda em contexto próprio; com `claude -p`/`codex exec`, cada comando é um processo.
-- Diga sempre que a chamada é de orquestrador e peça só o JSON da seção Saída: sem isso, as fichas
-  respondem em prosa, porque o mesmo agente atende pessoas em chat.
-- Passe adiante só os campos do contrato. O QA não recebe a conversa do frontend-code, só o handoff.
-- O QA não lembra de rodadas anteriores: o orquestrador manda `rodada`, `max_rodadas` e `historico`.
-- `escalar` e `destino: humano` param o fluxo até uma pessoa decidir.
+- **Claude Code:** o instalador põe em `.claude/settings.json` o hook na ferramenta `Agent`,
+  `"agent": "product-owner"` (toda sessão do projeto começa como o PO) e
+  `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH=2` (PO → devops → executor; o executor não cria ninguém).
+  Conferido no Claude Code 2.1.339: product-owner → qa, devops → product-owner e qa → devops foram
+  negados pela guarda; product-owner → devops e devops → qa passaram.
+- **Codex:** o instalador põe o hook na ferramenta `spawn_agent` em `.codex/hooks.json` e
+  `[agents] max_depth = 3` em `.codex/config.toml` (sessão principal → PO → devops → executor). O
+  Codex só roda hook de projeto depois que você o aprova: aprove o `guarda_delegacao.py` na
+  primeira abertura. Formato conferido no código-fonte do Codex, **não executado** (o CLI do Codex
+  não pôde ser instalado na sessão de validação).
+- As skills instaladas só entram pelo agente dono delas: no Claude Code o `SKILL.md` instalado
+  ganha `disable-model-invocation: true`, e no Codex a skill ganha `agents/openai.yaml` com
+  `allow_implicit_invocation: false`. A sessão principal não carrega a skill do QA e "vira" o QA.
 
-Lacunas conhecidas entre os contratos (abertas para decisão, não resolvidas aqui): as fichas do QA e
-do frontend-code tratam o DevOps como orquestrador, mas a ficha do DevOps não descreve distribuir
-tarefas; o QA espera o handoff do frontend-code com `agent` e estados `completed/partial`, e a ficha
-atual do frontend-code devolve o envelope com `status: ok | parcial` e sem `agent`. Até a decisão, o
-orquestrador acrescenta `"agent": "frontend-code"` ao handoff que repassa ao QA e trata `ok` como
-`completed` e `parcial` como `partial`.
+A guarda controla quem delega para quem; ela não impede uma sessão de editar arquivos por conta
+própria. Por isso a sessão principal é o próprio PO, cuja ficha manda código, CI e deploy ao devops.
+
+### Usar
+
+**Claude Code:** abra o projeto (`claude`) e fale com o PO, que já é a sessão:
+
+```text
+Quero que o cardápio filtre os itens por categoria. Monte o MVP, mande ao devops e faça o aceite.
+```
+
+**Codex:** abra o projeto (`codex`) e peça à sessão para criar o PO:
+
+```text
+Crie um subagente do tipo product-owner e passe a ele: quero que o cardápio filtre os itens por categoria. Monte o MVP, mande ao devops e faça o aceite.
+```
+
+### Contratos entre os agentes
+
+- PO → devops: o "Pacote de escopo" da ficha do PO, no campo `pacote` da entrada do devops.
+- devops → frontend-code: a atribuição da ficha do frontend-code (`task_id` = T#, `approved_spec`
+  com os critérios literais do pacote, `ownership`).
+- devops → qa: a entrada da ficha do qa; o devops converte o handoff do frontend-code (acrescenta
+  `"agent": "frontend-code"`, mapeia `ok` → `completed` e `parcial` → `partial`).
+- devops → PO: o "Relatório" da ficha do PO em `resultado.mensagem`, com `destino: "product-owner"`.
+- Toda chamada entre agentes leva o aviso "Chamada de orquestrador: responda só com o objeto JSON
+  da seção Saída da sua ficha".
 
 ## Agentes vizinhos
 
