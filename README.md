@@ -14,13 +14,73 @@ aprovado e devolve a Design (`frontend-autoral`) ou a Produto (`product-owner`) 
 especificação não decide. Os pilotos de React/Vite e Next App Router estão em
 [`evals/frontend-code/pilots/`](evals/frontend-code/pilots/README.md).
 
-## Instalação
+## Instalação num projeto
 
-Clone o repositório, use a ficha do agente como instrução e disponibilize a pasta `skills/` ao
-assistente. Ao copiar a instalação, mantenha `agents/` e `skills/` lado a lado: as fichas apontam
-para as skills por caminho relativo. Para um orquestrador, a resposta é só o JSON da seção Saída da
-ficha, que serve também para validá-la. Em um chat de texto, envie a ficha, o conteúdo da skill
-indicada e os dados da tarefa.
+Requer Python 3.11+ e um clone deste repositório fora do projeto. As fichas em `agents/` são a fonte
+única; os arquivos de Claude Code e Codex são gerados a partir delas.
+
+```bash
+git clone https://github.com/mandasTeam/frontend-autoral ../agentes/frontend-autoral
+cd <raiz-do-projeto>
+python ../agentes/frontend-autoral/tools/instalar.py . --plataforma claude --agente frontend-autoral   # ou codex, ou ambas
+```
+
+| Plataforma | Agente | Skills |
+| --- | --- | --- |
+| Claude Code | `.claude/agents/frontend-autoral.md` | `.claude/skills/frontend-autoral/` (com `references/`, `scripts/`, `vendor/`) |
+| Codex | `.codex/agents/frontend-autoral.toml` | `.agents/skills/frontend-autoral/` |
+
+- Sem `--agente`, o instalador põe também a cópia de `frontend-code` deste repositório. Ela é mais
+  antiga que a do repositório [frontend-code](https://github.com/mandasTeam/frontend-code) (falta o
+  módulo `motion-implementation` e `quality-verification` difere). Para o time, instale o
+  `frontend-code` de lá; se as duas cópias disputarem o mesmo arquivo, o instalador para sem
+  sobrescrever e lista os arquivos.
+- Instalação de usuário, para todos os projetos: `python tools/instalar.py ~ --plataforma ambas --agente frontend-autoral`.
+- No Codex, `.codex/agents/` só carrega em projeto confiável (`trust_level = "trusted"`).
+- O inspetor precisa de Node 22+ e de um Chrome, Edge ou Chromium (veja [Requisitos do inspetor](#requisitos-do-inspetor)).
+
+**Atualizar:** `git -C ../agentes/frontend-autoral pull` e o mesmo comando. Ele sobrescreve o que
+instalou, apaga o que saiu do pacote e para diante de arquivo de outra origem (`--forcar`
+sobrescreve). A lista fica em `.claude/.mandasteam/frontend-autoral.json` e `.codex/.mandasteam/frontend-autoral.json`.
+
+Em um chat de texto sem suporte a agentes, envie a ficha, o conteúdo da skill e os dados da tarefa.
+
+## Rodar só este agente
+
+**Claude Code:**
+
+```text
+Use o subagente frontend-autoral para revisar a página inicial em http://localhost:5173 (código em ./src): devolva a tabela Onde | Antes | Depois | Por quê, sem alterar arquivos.
+```
+
+Também com `@"frontend-autoral (agent)"` ou `claude --agent frontend-autoral`.
+
+**Codex:**
+
+```text
+Crie um subagente do tipo frontend-autoral e peça a ele: revisar a página inicial em http://localhost:5173 (código em ./src) ... (o mesmo pedido)
+```
+
+### Chamada de um orquestrador
+
+Entrada e saída são as da [ficha](agents/frontend-autoral.md#entrada). Diga que a chamada é de
+orquestrador para receber só o JSON.
+
+```bash
+ENTRADA='{"tarefa":"Criar a página inicial do cardápio da padaria","modo":"criar_pagina","projeto":".","stack":"HTML/CSS","conteudo":["cardapio.json","fotos/"],"contexto":"Público do bairro; abre às 7h."}'
+
+claude -p --agent frontend-autoral --output-format json \
+  "Chamada de orquestrador: responda só com o objeto JSON da seção Saída da sua ficha. Entrada: $ENTRADA" \
+  | jq -r .result > saida.json
+
+codex exec --output-last-message saida.json \
+  "Crie um subagente do tipo frontend-autoral e repasse a entrada abaixo. Devolva só o JSON que ele responder. Entrada: $ENTRADA"
+```
+
+A saída traz `status`, `resultado` (`modo`, `direcao`, `arquivos`, `screenshots`, `portao`,
+`achados`), `evidencias`, `pendencias` e `destino`. Com `destino: "frontend-code"`, o orquestrador
+monta a atribuição do `frontend-code` com o `DESIGN.md` em `approved_spec.design_contract`; a ficha
+não define essa conversão campo a campo, então ela fica com o orquestrador.
 
 ## Agente de design: frontend-autoral
 
@@ -100,6 +160,70 @@ npm init -y && npm i playwright && npx playwright install chromium
 node <clone>/skills/frontend-autoral/scripts/achar-chrome.mjs     # confere que achou
 node <clone>/skills/frontend-autoral/scripts/inspecionar.mjs http://localhost:5173 --src ./src
 ```
+
+Rodando como root (container, CI), o Chrome não abre sem `--no-sandbox` e o inspetor para com erro
+ao lançar o navegador. Aponte `CHROME_PATH` para um wrapper, só nesses ambientes:
+
+```bash
+printf '#!/bin/sh\nexec "%s" --no-sandbox "$@"\n' "$(node <skill>/scripts/achar-chrome.mjs)" > /tmp/chrome-root.sh
+chmod +x /tmp/chrome-root.sh
+CHROME_PATH=/tmp/chrome-root.sh node <skill>/scripts/inspecionar.mjs http://localhost:5173 --src ./src
+```
+
+## Fluxo do time, cada agente no seu contexto
+
+O ganho do time vem da independência: quem verifica não escreveu o código e quem aceita não fez a
+entrega. Por isso cada papel roda como um agente separado, com o próprio contexto, e só o
+orquestrador vê o conjunto. Instale cada agente a partir do próprio repositório no mesmo projeto:
+
+```bash
+for repo in devops-agent frontend-autoral frontend-code qa-agent; do
+  git clone https://github.com/mandasTeam/$repo ../agentes/$repo
+done
+python ../agentes/devops-agent/tools/instalar.py . --plataforma ambas
+python ../agentes/frontend-autoral/tools/instalar.py . --plataforma ambas --agente frontend-autoral
+python ../agentes/frontend-code/tools/instalar.py . --plataforma ambas
+python ../agentes/qa-agent/tools/instalar.py . --plataforma ambas
+```
+
+O `frontend-code` existe em dois repositórios com fichas diferentes; o comando acima instala o do
+repositório próprio e só o `frontend-autoral` do outro. Se os dois tentarem pôr o mesmo arquivo, o
+instalador para sem sobrescrever. O `product-owner` ainda não tem instalador: copie a ficha e as
+skills `po-*` à mão nas mesmas pastas (`.claude/agents/`, `.claude/skills/`, `.codex/agents/`,
+`.agents/skills/`) até o repositório dele ganhar os adaptadores.
+
+O orquestrador é a sessão principal do Claude Code ou do Codex (ou um script com `claude -p` /
+`codex exec`). Ele não faz o trabalho dos agentes: monta a entrada de cada um, chama, valida o JSON
+de saída e decide o próximo passo pelo `status` e pelo `destino`.
+
+| Etapa | Agente | Recebe | Devolve | Próximo passo |
+| --- | --- | --- | --- | --- |
+| 1 | `product-owner` | pedido do solicitante | especificação com requisitos e critérios de aceite | aprovada → 2 |
+| 2 | `devops` | especificação, repositório, referência | ambiente, branch, CI e gates prontos; pendências | `ok` → 3 |
+| 3a | `frontend-autoral` | tarefa visual, conteúdo real | `DESIGN.md`, interface, screenshots, portão | `destino: frontend-code` → 3b |
+| 3b | `frontend-code` | `approved_spec`, `ownership`, `design_contract` | diff por arquivo, `checks`, `requirements` | `ok`/`parcial` → 4 |
+| 4 | `qa` | `approved_spec`, `project`, `ownership.test_paths`, handoffs da etapa 3 | veredito por critério e gate | `reprovado` → volta a 3b com `rodada + 1`; `aprovado` → 5 |
+| 5 | `product-owner` | especificação + relatório do QA | aceite ou recusa por critério | fim, ou nova rodada |
+
+As linhas do `product-owner` não foram conferidas com a ficha dele nesta revisão (o repositório não
+estava acessível); confira o contrato em [product-owner](https://github.com/mandasTeam/product-owner).
+
+Regras do orquestrador:
+
+- Uma chamada nova por etapa, sem reaproveitar a conversa de outro agente. No Claude Code, cada
+  subagente já roda em contexto próprio; com `claude -p`/`codex exec`, cada comando é um processo.
+- Diga sempre que a chamada é de orquestrador e peça só o JSON da seção Saída: sem isso, as fichas
+  respondem em prosa, porque o mesmo agente atende pessoas em chat.
+- Passe adiante só os campos do contrato. O QA não recebe a conversa do frontend-code, só o handoff.
+- O QA não lembra de rodadas anteriores: o orquestrador manda `rodada`, `max_rodadas` e `historico`.
+- `escalar` e `destino: humano` param o fluxo até uma pessoa decidir.
+
+Lacunas conhecidas entre os contratos (abertas para decisão, não resolvidas aqui): as fichas do QA e
+do frontend-code tratam o DevOps como orquestrador, mas a ficha do DevOps não descreve distribuir
+tarefas; o QA espera o handoff do frontend-code com `agent` e estados `completed/partial`, e a ficha
+atual do frontend-code devolve o envelope com `status: ok | parcial` e sem `agent`. Até a decisão, o
+orquestrador acrescenta `"agent": "frontend-code"` ao handoff que repassa ao QA e trata `ok` como
+`completed` e `parcial` como `partial`.
 
 ## Agentes vizinhos
 
