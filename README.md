@@ -1,18 +1,16 @@
 # frontend-autoral
 
-Dois agentes orquestráveis de front-end, cada um com ficha em Markdown (contrato JSON de entrada e
+O agente orquestrável de design de interface do time, com ficha em Markdown (contrato JSON de entrada e
 saída com `status`, ferramentas com risco, limites e parada) e as skills que ele carrega.
 Funcionam com qualquer orquestrador ou assistente que leia Markdown.
 
 | Agente | Faz | Skills |
 | --- | --- | --- |
 | [`frontend-autoral`](agents/frontend-autoral.md) | Cria, redesenha e revisa sites e telas de app com direção de arte própria, UX e acessibilidade conferidas num navegador real; cria logo, ícone e favicon | [`frontend-autoral`](skills/frontend-autoral/SKILL.md) |
-| [`frontend-code`](agents/frontend-code.md) | Implementa, corrige, refatora e verifica código aprovado em TypeScript, React, Next.js App Router e Vite, só nos arquivos atribuídos, com evidência por critério | [`typescript-frontend`](skills/typescript-frontend/SKILL.md), [`frontend-architecture`](skills/frontend-architecture/SKILL.md), [`react-implementation`](skills/react-implementation/SKILL.md), [`nextjs-app-router`](skills/nextjs-app-router/SKILL.md), [`vite-react-spa`](skills/vite-react-spa/SKILL.md), [`quality-verification`](skills/quality-verification/SKILL.md) |
 
-O `frontend-autoral` decide a aparência e o conteúdo; o `frontend-code` implementa o que foi
-aprovado e devolve a Design (`frontend-autoral`) ou a Produto (`product-owner`) o que a
-especificação não decide. Os pilotos de React/Vite e Next App Router estão em
-[`evals/frontend-code/pilots/`](evals/frontend-code/pilots/README.md).
+O `frontend-autoral` decide a aparência e o conteúdo. A implementação técnica em TypeScript,
+React, Next.js e Vite é do agente [`frontend-code`](https://github.com/mandasTeam/frontend-code),
+que mora no repositório próprio.
 
 ## Instalação num projeto
 
@@ -22,7 +20,7 @@ Requer Python 3.11+ e um clone deste repositório fora do projeto. As fichas em 
 ```bash
 git clone https://github.com/mandasTeam/frontend-autoral ../agentes/frontend-autoral
 cd <raiz-do-projeto>
-python ../agentes/frontend-autoral/tools/instalar.py . --plataforma claude --agente frontend-autoral   # ou codex, ou ambas
+python ../agentes/frontend-autoral/tools/instalar.py . --plataforma claude   # ou codex, ou ambas
 ```
 
 | Plataforma | Agente | Skills |
@@ -30,12 +28,7 @@ python ../agentes/frontend-autoral/tools/instalar.py . --plataforma claude --age
 | Claude Code | `.claude/agents/frontend-autoral.md` | `.claude/skills/frontend-autoral/` (com `references/`, `scripts/`, `vendor/`) |
 | Codex | `.codex/agents/frontend-autoral.toml` | `.agents/skills/frontend-autoral/` |
 
-- Sem `--agente`, o instalador põe também a cópia de `frontend-code` deste repositório. Ela é mais
-  antiga que a do repositório [frontend-code](https://github.com/mandasTeam/frontend-code) (falta o
-  módulo `motion-implementation` e `quality-verification` difere). Para o time, instale o
-  `frontend-code` de lá; se as duas cópias disputarem o mesmo arquivo, o instalador para sem
-  sobrescrever e lista os arquivos.
-- Instalação de usuário, para todos os projetos: `python tools/instalar.py ~ --plataforma ambas --agente frontend-autoral`.
+- Instalação de usuário, para todos os projetos: `python tools/instalar.py ~ --plataforma ambas`.
 - No Codex, `.codex/agents/` só carrega em projeto confiável (`trust_level = "trusted"`).
 - O inspetor precisa de Node 22+ e de um Chrome, Edge ou Chromium (veja [Requisitos do inspetor](#requisitos-do-inspetor)).
 
@@ -123,8 +116,7 @@ quê), **ajuste pontual** e **ícone ou logo**.
 
 ```
 agents/
-├── frontend-autoral.md         ficha do agente de design: contrato, ferramentas, limites
-└── frontend-code.md            ficha do agente de código: contrato, ferramentas, limites
+└── frontend-autoral.md         ficha do agente de design: contrato, ferramentas, limites
 skills/frontend-autoral/
 ├── SKILL.md                    fluxo, modos, precedência entre as fontes, armadilhas
 ├── references/
@@ -144,9 +136,7 @@ skills/frontend-autoral/
 │   ├── achar-chrome.mjs        acha Chrome/Edge/Chromium (inclusive o do Playwright)
 │   └── shoot.mjs               screenshots leves com Playwright
 └── vendor/                     taste-skill e logo-design (MIT), ver vendor/README.md
-skills/<módulo técnico>/        as seis skills do frontend-code
 evals/frontend-autoral/         casos do agente de design
-evals/frontend-code/            casos, roteamento e pilotos do agente de código
 ```
 
 ### Requisitos do inspetor
