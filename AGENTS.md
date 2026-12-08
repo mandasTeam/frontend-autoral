@@ -1,7 +1,7 @@
 # Para quem mantém este repositório
 
-Os produtos são os dois agentes em `agents/`: `frontend-autoral.md` (design) e `frontend-code.md`
-(código). Cada ficha carrega o contrato JSON, as ferramentas com risco e os limites, e aponta por
+O produto é o agente `agents/frontend-autoral.md` (design). O agente de código `frontend-code`
+mora no repositório [mandasTeam/frontend-code](https://github.com/mandasTeam/frontend-code). A ficha carrega o contrato JSON, as ferramentas com risco e os limites, e aponta por
 caminho relativo para as skills que usa em `skills/`. Mantenha `agents/` e `skills/` lado a lado e
 nada específico de um assistente ou fornecedor de modelo nas fichas e nas skills: elas precisam
 funcionar com qualquer orquestrador. A exceção são os adaptadores gerados, `.claude/agents/*.md` e
@@ -10,7 +10,7 @@ funcionar com qualquer orquestrador. A exceção são os adaptadores gerados, `.
 Ao mudar uma ficha ou uma skill, rode os casos afetados em `evals/<agente>/casos.json` com a versão
 anterior e com a proposta, cada execução num subagente ou sessão de contexto limpo, e pontue com o
 `pontuar_evals.py` do [agent-author](https://github.com/mandasTeam/agent-author). Rodadas de
-avaliação vão para fora do repo (ou para `evals/frontend-code/pilots/.runs/`, ignorada pelo git).
+avaliação vão para fora do repo.
 Na skill de design, compare também as screenshots.
 
 ## Comandos
@@ -19,7 +19,7 @@ Na skill de design, compare também as screenshots.
 python -m unittest discover -s tests                                   # as fichas acham todas as skills
 python tools/gerar_adaptadores.py                                      # regenera os arquivos de Claude Code e Codex
 python tools/gerar_adaptadores.py --verificar                          # a CI roda este: falha se divergirem das fichas
-python tools/instalar.py <projeto> --plataforma ambas --agente frontend-autoral   # instala num projeto de teste
+python tools/instalar.py <projeto> --plataforma ambas   # instala num projeto de teste
 python <agent-author>/skills/agent-author/scripts/auditar_agente.py agents/   # contrato das fichas
 python <agent-author>/tools/auditar_skill.py skills/                   # forma das skills
 for f in skills/frontend-autoral/scripts/*.mjs skills/frontend-autoral/vendor/taste-skill/scripts/*.mjs; do node --check "$f"; done
@@ -27,8 +27,6 @@ node skills/frontend-autoral/scripts/achar-chrome.mjs           # acha um navega
 python skills/frontend-autoral/vendor/logo-design/scripts/svg_audit.py <um.svg>   # scripts de ícone rodam
 ```
 
-Os pilotos do `frontend-code` (React/Vite e Next App Router) têm o próprio guia em
-[`evals/frontend-code/pilots/README.md`](evals/frontend-code/pilots/README.md).
 
 `vendor/` é código de terceiros (MIT). Não edite lá dentro sem registrar a mudança em
 `skills/frontend-autoral/vendor/README.md`; regra da casa que difere da original entra pelo
