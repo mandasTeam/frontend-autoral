@@ -3,8 +3,9 @@
 Os produtos são os dois agentes em `agents/`: `frontend-autoral.md` (design) e `frontend-code.md`
 (código). Cada ficha carrega o contrato JSON, as ferramentas com risco e os limites, e aponta por
 caminho relativo para as skills que usa em `skills/`. Mantenha `agents/` e `skills/` lado a lado e
-nada específico de um assistente ou fornecedor de modelo no repositório: as fichas e as skills
-precisam funcionar com qualquer orquestrador.
+nada específico de um assistente ou fornecedor de modelo nas fichas e nas skills: elas precisam
+funcionar com qualquer orquestrador. A exceção são os adaptadores gerados, `.claude/agents/*.md` e
+`.codex/agents/*.toml`, que saem das fichas por `tools/gerar_adaptadores.py` e não se editam à mão.
 
 Ao mudar uma ficha ou uma skill, rode os casos afetados em `evals/<agente>/casos.json` com a versão
 anterior e com a proposta, cada execução num subagente ou sessão de contexto limpo, e pontue com o
@@ -16,6 +17,9 @@ Na skill de design, compare também as screenshots.
 
 ```bash
 python -m unittest discover -s tests                                   # as fichas acham todas as skills
+python tools/gerar_adaptadores.py                                      # regenera os arquivos de Claude Code e Codex
+python tools/gerar_adaptadores.py --verificar                          # a CI roda este: falha se divergirem das fichas
+python tools/instalar.py <projeto> --plataforma ambas --agente frontend-autoral   # instala num projeto de teste
 python <agent-author>/skills/agent-author/scripts/auditar_agente.py agents/   # contrato das fichas
 python <agent-author>/tools/auditar_skill.py skills/                   # forma das skills
 for f in skills/frontend-autoral/scripts/*.mjs skills/frontend-autoral/vendor/taste-skill/scripts/*.mjs; do node --check "$f"; done
